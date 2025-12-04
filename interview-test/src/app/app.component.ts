@@ -60,13 +60,14 @@ export class AppComponent {
       completed: true
     }
   ]);
+
   filter = signal<FilterType>('all');
   newTodoTitle = signal('');
 
-   filteredTodos = computed(() => {
+  filteredTodos = computed(() => {
     const filter = this.filter();
     const todos = this.todos();
-    
+
     switch (filter) {
       case 'active':
         return todos.filter(todo => !todo.completed);
