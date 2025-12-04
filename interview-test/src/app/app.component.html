@@ -1,0 +1,68 @@
+<div class="todo-app">
+  <h1>{{ title }}</h1>
+  
+  <!-- Add Todo Form -->
+  <div class="add-todo">
+    <input
+      type="text"
+      [value]="newTodoTitle()"
+      (input)="newTodoTitle.set($any($event.target).value)"
+      (keyup.enter)="addTodo()"
+      placeholder="What needs to be done?"
+      class="todo-input"
+    />
+    <button (click)="addTodo()" class="btn btn-primary">Add</button>
+  </div>
+  
+  <!-- Filter Buttons -->
+  <div class="filters">
+    <button
+      (click)="setFilter('all')"
+      [class.active]="filter() === 'all'"
+      class="btn"
+    >
+      All ({{ todos().length }})
+    </button>
+    <button
+      (click)="setFilter('active')"
+      [class.active]="filter() === 'active'"
+      class="btn"
+    >
+      Active ({{ activeTodosCount() }})
+    </button>
+    <button
+      (click)="setFilter('completed')"
+      [class.active]="filter() === 'completed'"
+      class="btn"
+    >
+      Completed ({{ completedTodosCount() }})
+    </button>
+  </div>
+  
+  <!-- Todo List -->
+  <ul class="todo-list">
+    @for (todo of filteredTodos(); track todo.id) {
+      <li class="todo-item" [class.completed]="todo.completed">
+        <input
+          type="checkbox"
+          [checked]="todo.completed"
+          (change)="toggleTodo(todo.id)"
+          class="todo-checkbox"
+        />
+        <span class="todo-title">{{ todo.title }}</span>
+        <button (click)="deleteTodo(todo.id)" class="btn btn-danger">
+          Delete
+        </button>
+      </li>
+    } @empty {
+      <li class="empty-state">No todos found</li>
+    }
+  </ul>
+  
+  <!-- Clear Completed -->
+  @if (completedTodosCount() > 0) {
+    <button (click)="clearCompleted()" class="btn btn-secondary">
+      Clear Completed
+    </button>
+  }
+</div>
